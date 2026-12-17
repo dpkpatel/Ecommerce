@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELORA — Curated Modern E-Commerce</title>
+  <meta name="description" content="Curated modern e-commerce storefront featuring live JSON API catalog, smart budget filtering, instant sorting, wishlist, and seamless checkout." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display for editorial contrast -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Swiper 11 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  
+
+  <!-- Navbar -->
+  <header class="sticky-top site-header" id="siteHeader">
+    <nav class="navbar navbar-expand-lg py-3">
+      <div class="container">
+        <!-- Brand -->
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4 tracking-tight" href="#">
+          <span class="brand-mark d-inline-flex align-items-center justify-content-center rounded-3">
+            <i class="bi bi-bag-heart-fill"></i>
+          </span>
+          <span class="brand-text">Velora</span>
+        </a>
+
+        <!-- Mobile Quick Actions + Toggler -->
+        <div class="d-flex align-items-center gap-2 d-lg-none">
+          <button class="btn btn-icon position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#wishlistDrawer" aria-label="Wishlist">
+            <i class="bi bi-heart"></i>
+            <span class="badge-dot d-none" id="mobileWishlistCount">0</span>
+          </button>
+          <button class="btn btn-icon position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-label="Shopping Cart">
+            <i class="bi bi-bag"></i>
+            <span class="badge-count" id="mobileCartCount">0</span>
+          </button>
+          <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-list fs-3"></i>
+          </button>
+        </div>
+
+        <!-- Nav Links & Search -->
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+            <li class="nav-item"><a class="nav-link active" href="#catalogSection">Shop All</a></li>
+            <li class="nav-item"><a class="nav-link quick-cat-link" href="#catalogSection" data-category="smartphones">Tech</a></li>
+            <li class="nav-item"><a class="nav-link quick-cat-link" href="#catalogSection" data-category="mens-watches">Watches</a></li>
+            <li class="nav-item"><a class="nav-link quick-cat-link" href="#catalogSection" data-category="fragrances">Fragrances</a></li>
+            <li class="nav-item"><a class="nav-link quick-cat-link" href="#catalogSection" data-category="furniture">Living</a></li>
+            <li class="nav-item"><a class="nav-link" href="#featuresSection">Why Velora</a></li>
+          </ul>
+
+          <!-- Desktop Utility Controls -->
+          <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
+            <!-- Global Search -->
+            <div class="nav-search-wrap position-relative">
+              <i class="bi bi-search search-icon"></i>
+              <input type="search" id="globalSearchInput" class="form-control nav-search-input" placeholder="Search products, brands..." aria-label="Search products" />
+            </div>
+
+            <div class="d-flex align-items-center justify-content-end gap-2 mt-2 mt-lg-0">
+
+              <!-- Theme Toggle dark mode -->
+              <button class="btn btn-icon" id="themeToggleBtn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+                <i class="bi bi-moon-stars" id="themeIcon"></i>
+              </button>
+
+              <!-- Wishlist Desktop  like butt-->
+              <button class="btn btn-icon position-relative d-none d-lg-inline-flex" type="button" data-bs-toggle="offcanvas" data-bs-target="#wishlistDrawer" aria-label="Open Wishlist" title="Saved Items">
+                <i class="bi bi-heart"></i>
+                <span class="badge-count bg-danger d-none" id="desktopWishlistCount">0</span>
+              </button>
+
+              <!-- Cart Desktop -->
+              <button class="btn btn-dark-pill position-relative d-none d-lg-inline-flex align-items-center gap-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-label="Open Cart">
+                <i class="bi bi-bag-check"></i>
+                <span>Cart</span>
+                <span class="cart-pill-count" id="desktopCartCount">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Product Swiper Showcase -->
+    <section class="hero-section position-relative overflow-hidden py-4 py-lg-5">
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+      <div class="container position-relative">
+        <div class="row g-4">
+          <div class="col-12">
+            <div class="hero-showcase-grid">
+              <div class="showcase-card showcase-main p-3 p-sm-4 rounded-4">
+                <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="badge rounded-pill bg-dark text-white px-3 py-2 small">NEW SEASON PICKS</span>
+                    <span class="api-status-pill" id="apiStatusPill">
+                      
+                    </span>
+                  </div>
+                  <div class="d-flex align-items-center gap-1">
+                    <button type="button" class="btn btn-icon btn-sm hero-swiper-prev" aria-label="Previous product">
+                      <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button type="button" class="btn btn-icon btn-sm hero-swiper-next" aria-label="Next product">
+                      <i class="bi bi-chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Swiper Carousel -->
+                <div class="swiper hero-product-swiper" id="heroProductSwiper">
+                  <div class="swiper-wrapper" id="heroSwiperWrapper">
+                    <div class="swiper-slide">
+                      <div class="showcase-img-wrap text-center my-1">
+                        <img src="https://cdn.dummyjson.com/products/images/mens-watches/Rolex%20Submariner%20Watch/1.png" alt="Featured Product" class="img-fluid hero-featured-img" />
+                      </div>
+                      <div class="d-flex justify-content-between align-items-end mt-3 pt-3 border-top border-subtle">
+                        <div>
+                          <div class="small text-body-secondary text-uppercase tracking-wider">Curated</div>
+                          <h5 class="fw-bold mb-0">Loading Trending Products...</h5>
+                        </div>
+                        <div class="fs-5 fw-bold text-accent">&#8377;--</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="swiper-pagination hero-swiper-pagination mt-3 position-static"></div>
+                </div>
+              </div>
+
+              <div class="showcase-mini-row mt-3">
+                <div class="row g-3">
+                  <div class="col-12 col-sm-6">
+                    <div class="mini-stat-card p-3 rounded-4 h-100 d-flex align-items-center gap-3">
+                      <div class="mini-icon bg-accent-soft text-accent rounded-3">
+                        <i class="bi bi-funnel-fill"></i>
+                      </div>
+                      <div>
+                        <div class="fw-bold small">Real-Time Budget</div>
+                        <div class="text-body-secondary xsmall">Dual range &amp; presets</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <div class="mini-stat-card p-3 rounded-4 h-100 d-flex align-items-center gap-3">
+                      <div class="mini-icon bg-success-subtle text-success rounded-3">
+                        <i class="bi bi-shield-check"></i>
+                      </div>
+                      <div>
+                        <div class="fw-bold small">Instant Checkout</div>
+                        <div class="text-body-secondary xsmall">Promo &amp; order receipt</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Pills Strip -->
+    <section class="py-3 border-top border-bottom border-subtle bg-surface-subtle">
+      <div class="container">
+        <div class="category-scroll-strip d-flex align-items-center gap-2 overflow-auto py-1" id="categoryQuickStrip">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Catalog & Filter Workspace -->
+    <section class="py-5" id="catalogSection">
+      <div class="container">
+        <!-- Section Header & Sort Controls -->
+        <div class="catalog-toolbar p-3 p-md-4 rounded-4 mb-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-lg-5">
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <h2 class="h4 fw-bold mb-0">Product Catalog</h2>
+                <span class="badge rounded-pill bg-accent-soft text-accent fw-semibold" id="resultsCountBadge">0 items</span>
+              </div>
+              <p class="small text-body-secondary mb-0 mt-1" id="budgetSummaryText">
+                Showing all available products
+              </p>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="d-flex flex-wrap align-items-center justify-content-lg-end gap-2">
+                <!-- Mobile Filter Trigger -->
+                <button class="btn btn-outline-subtle d-lg-none d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileFiltersDrawer">
+                  <i class="bi bi-sliders"></i> Filters
+                </button>
+
+                <!-- Search within catalog -->
+                <div class="position-relative flex-grow-1 flex-md-grow-0" style="min-width: 200px;">
+                  <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-body-secondary small"></i>
+                  <input type="search" id="catalogSearchInput" class="form-control form-control-sm ps-5 rounded-pill" placeholder="Filter by name..." />
+                </div>
+
+                <!-- Sort Selector (Price Low to High prominent) -->
+                <div class="d-flex align-items-center gap-2">
+                  <label for="sortSelect" class="small fw-semibold text-body-secondary d-none d-sm-inline text-nowrap">Sort by:</label>
+                  <select id="sortSelect" class="form-select form-select-sm rounded-pill fw-semibold" aria-label="Sort products">
+                    <option value="price-asc" selected>Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="featured">Featured</option>
+                    <option value="rating-desc">Top Rated</option>
+                    <option value="discount-desc">Biggest Discount</option>
+                    <option value="name-asc">Name: A to Z</option>
+                    <option value="name-desc">Name: Z to A</option>
+                  </select>
+                </div>
+
+                <!-- Grid / List View Switcher -->
+                <div class="btn-group btn-group-sm d-none d-sm-inline-flex" role="group" aria-label="View mode">
+                  <button type="button" class="btn btn-outline-subtle active" id="gridViewBtn" title="Grid View">
+                    <i class="bi bi-grid-3x3-gap"></i>
+                  </button>
+                  <button type="button" class="btn btn-outline-subtle" id="listViewBtn" title="List View">
+                    <i class="bi bi-list-ul"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          
+        </div>
+
+        <div class="row g-4">
+          <!-- Desktop Sticky Filter Sidebar -->
+          <aside class="col-lg-3 d-none d-lg-block">
+            <div class="filter-sidebar p-4 rounded-4 sticky-sidebar" id="desktopFilterContainer">
+              <!-- Filter UI injected/shared cleanly via JS template -->
+            </div>
+          </aside>
+
+          <!-- Product Grid Column -->
+          <div class="col-lg-9">
+            <!-- Product Cards Container -->
+            <div class="row g-4" id="productsGrid">
+              <!-- Skeleton loaders or Product cards rendered here -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state text-center py-5 px-3 rounded-4 d-none" id="emptyState">
+              <div class="empty-icon-wrap mx-auto mb-3">
+                <i class="bi bi-search-heart fs-1 text-accent"></i>
+              </div>
+              <h4 class="fw-bold">No products match your budget or filters</h4>
+              <p class="text-body-secondary mx-auto mb-4" style="max-width: 440px;">
+                Try increasing your maximum budget slider, switching categories, or clearing search terms to discover more items.
+              </p>
+              <button type="button" class="btn btn-primary-velora rounded-pill px-4" id="emptyResetBtn">
+                <i class="bi bi-arrow-counterclockwise me-2"></i> Reset All Filters
+              </button>
+            </div>
+
+            <!-- Pagination / Load More -->
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 mt-5 pt-3 border-top border-subtle" id="paginationContainer">
+              <div class="small text-body-secondary" id="paginationInfo">There are no products available in this price range.</div>
+              <nav aria-label="Product pagination">
+                <ul class="pagination pagination-sm mb-0 gap-1" id="paginationList"></ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Propositions / Why Velora -->
+    <section class="py-5 border-top border-subtle bg-surface-subtle" id="featuresSection">
+      <div class="container py-3">
+        <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+          <span class="small fw-bold text-uppercase tracking-wider text-accent">Crafted for Confidence</span>
+          <h2 class="fw-bold mt-2">Built with modern storefront standards</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card p-4 rounded-4 h-100">
+              <div class="feature-icon mb-3"><i class="bi bi-wallet2"></i></div>
+              <h5 class="fw-bold">Precision Budget Control</h5>
+              <p class="small text-body-secondary mb-0">Set exact minimum and maximum spending limits with live sliders, custom inputs, and one-tap budget presets.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card p-4 rounded-4 h-100">
+              <div class="feature-icon mb-3"><i class="bi bi-braces-asterisk"></i></div>
+              <h5 class="fw-bold">Live JSON API Engine</h5>
+              <p class="small text-body-secondary mb-0">Powered by real-time DummyJSON product data with resilient offline fallback, ratings, discounts, and reviews.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card p-4 rounded-4 h-100">
+              <div class="feature-icon mb-3"><i class="bi bi-currency-rupee"></i></div>
+              <h5 class="fw-bold">100% India INR Pricing</h5>
+              <p class="small text-body-secondary mb-0">All product prices, GST-inclusive totals, and delivery thresholds are tailored natively in Indian Rupees (&#8377;).</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card p-4 rounded-4 h-100">
+              <div class="feature-icon mb-3"><i class="bi bi-lightning-charge"></i></div>
+              <h5 class="fw-bold">UPI, Cards &amp; COD</h5>
+              <p class="small text-body-secondary mb-0">Persistent cart &amp; wishlist, Indian promo codes (INDIA15), free delivery above &#8377;999, and PIN code checkout.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer py-5 border-top border-subtle">
+    <div class="container">
+      <div class="row g-4 justify-content-between">
+        <div class="col-lg-4">
+          <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4 mb-3" href="#">
+            <span class="brand-mark d-inline-flex align-items-center justify-content-center rounded-3">
+              <i class="bi bi-bag-heart-fill"></i>
+            </span>
+            <span>VELORA</span>
+          </a>
+          <p class="small text-body-secondary mb-3">
+            A responsive, API-driven e-commerce storefront built purely with HTML5, CSS3, Bootstrap 5, and modular Vanilla JavaScript.
+          </p>
+          <div class="d-flex gap-2">
+            <a href="#catalogSection" class="btn btn-icon btn-sm" aria-label="Storefront"><i class="bi bi-shop"></i></a>
+            <a href="#featuresSection" class="btn btn-icon btn-sm" aria-label="Architecture"><i class="bi bi-code-slash"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="fw-bold mb-3">Shop</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="#catalogSection" class="footer-link quick-cat-link" data-category="all">All Products</a></li>
+            <li><a href="#catalogSection" class="footer-link quick-cat-link" data-category="smartphones">Smartphones</a></li>
+            <li><a href="#catalogSection" class="footer-link quick-cat-link" data-category="laptops">Laptops</a></li>
+            <li><a href="#catalogSection" class="footer-link quick-cat-link" data-category="beauty">Beauty</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="fw-bold mb-3">Features</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="#catalogSection" class="footer-link">Budget Range Filter</a></li>
+            <li><a href="#catalogSection" class="footer-link">Low to High Sort</a></li>
+            <li><a href="#" class="footer-link" data-bs-toggle="offcanvas" data-bs-target="#wishlistDrawer">Saved Wishlist</a></li>
+            <li><a href="#" class="footer-link" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer">Shopping Bag</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h6 class="fw-bold mb-3">Promo Newsletter</h6>
+          <p class="small text-body-secondary">Get 15% off with code <code>INDIA15</code> on checkout.</p>
+          <form id="newsletterForm" class="input-group input-group-sm">
+            <input type="email" class="form-control" placeholder="you@example.in" required />
+            <button class="btn btn-primary-velora" type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 mt-5 pt-4 border-top border-subtle small text-body-secondary">
+        <span>&copy; 2026 VELORA India. Crafted with HTML, CSS, Bootstrap &amp; JS.</span>
+        <span>All prices in &#8377; INR &bull; Powered by DummyJSON API</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Offcanvas Filters -->
+  <div class="offcanvas offcanvas-start payment-offcanvas" tabindex="-1" id="mobileFiltersDrawer" aria-labelledby="mobileFiltersLabel">
+    <div class="offcanvas-header payment-drawer-header">
+      <div class="d-flex align-items-center justify-content-between w-100">
+        <button type="button" class="payment-continue-btn" data-bs-dismiss="offcanvas" aria-label="Close">
+          <span>&lsaquo;</span> Refine Catalog
+        </button>
+        <span class="badge rounded-pill payment-pill-badge" id="mobileFiltersLabel"><i class="bi bi-sliders2 me-1"></i>Filters</span>
+      </div>
+    </div>
+    <div class="payment-line mx-3 my-0"></div>
+    <div class="offcanvas-body" id="mobileFilterContainer">
+      <!-- Populated dynamically with the same filter controls -->
+    </div>
+  </div>
+
+  <!-- Offcanvas Shopping Cart Drawer (Payment UI Style) -->
+  <div class="offcanvas offcanvas-end cart-offcanvas payment-offcanvas" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerLabel">
+    <div class="offcanvas-header payment-drawer-header pb-2">
+      <div class="w-100">
+        <div class="d-flex align-items-center justify-content-between">
+          <button type="button" class="payment-continue-btn" data-bs-dismiss="offcanvas" aria-label="Close">
+            <span>&lsaquo;</span> Shopping Continue
+          </button>
+          <button type="button" class="btn-close btn-sm" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="payment-line my-3"></div>
+        <div class="payment-cart-heading">
+          <h5 class="mb-1 fw-bold" id="cartDrawerLabel">Shopping cart</h5>
+          <p class="mb-0 small text-body-secondary" id="cartDrawerSubtitle">0 items selected</p>
+        </div>
+      </div>
+    </div>
+    <div class="offcanvas-body d-flex flex-column p-0">
+      <!-- Free Shipping Progress -->
+      <div class="px-3 py-2.5 border-bottom border-subtle" id="shippingProgressBox">
+        <div class="small fw-medium mb-2" id="shippingProgressText">Add items to unlock free shipping</div>
+        <div class="progress rounded-pill" style="height: 6px;">
+          <div class="progress-bar payment-progress-bar" id="shippingProgressBar" role="progressbar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items -->
+      <div class="flex-grow-1 overflow-auto p-3" id="cartItemsList">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Cart Footer Summary (Indigo Card Panel) -->
+      <div class="p-3 pt-2" id="cartFooterSummary">
+        <div class="payment-summary-panel p-3 rounded-4">
+          <form id="promoForm" class="input-group input-group-sm mb-3 payment-promo-group">
+            <input type="text" id="promoCodeInput" class="form-control payment-glass-input" placeholder="Promo code (try INDIA15)" />
+            <button class="btn payment-promo-btn fw-semibold" type="submit">Apply</button>
+          </form>
+          <div class="payment-price-details">
+            <div>
+              <span>Subtotal</span>
+              <span class="fw-semibold" id="cartSubtotal">&#8377;0</span>
+            </div>
+            <div class="d-none payment-discount-line" id="cartDiscountRow">
+              <span>Promo Discount</span>
+              <span class="fw-semibold" id="cartDiscountAmount">-&#8377;0</span>
+            </div>
+            <div>
+              <span>Pan-India Delivery</span>
+              <span class="fw-semibold" id="cartShippingCost">Free</span>
+            </div>
+            <div class="payment-total-line pt-2 mt-2">
+              <span>Total (Incl. GST)</span>
+              <span class="fw-bold fs-6" id="cartTotal">&#8377;0</span>
+            </div>
+          </div>
+          <button type="button" class="payment-checkout-btn mt-3" id="proceedCheckoutBtn" disabled>
+            <span class="fw-bold" id="cartCheckoutBtnTotal">&#8377;0</span>
+            <span>
+              Proceed to Checkout <b>&rarr;</b>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offcanvas Wishlist Drawer (Payment UI Style) -->
+  <div class="offcanvas offcanvas-end payment-offcanvas" tabindex="-1" id="wishlistDrawer" aria-labelledby="wishlistDrawerLabel">
+    <div class="offcanvas-header payment-drawer-header pb-2">
+      <div class="w-100">
+        <div class="d-flex align-items-center justify-content-between">
+          <button type="button" class="payment-continue-btn" data-bs-dismiss="offcanvas" aria-label="Close">
+            <span>&lsaquo;</span> Shopping Continue
+          </button>
+          <button type="button" class="btn-close btn-sm" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="payment-line my-3"></div>
+        <h5 class="offcanvas-title fw-bold mb-0" id="wishlistDrawerLabel"><i class="bi bi-heart-fill text-danger me-2"></i>Saved Wishlist</h5>
+      </div>
+    </div>
+    <div class="offcanvas-body" id="wishlistItemsList">
+      <!-- Rendered via JS -->
+    </div>
+  </div>
+
+  <!-- Product Quick View Modal -->
+  <div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="productDetailTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg payment-modal-shell">
+        <div class="modal-header border-bottom border-subtle">
+          <span class="badge payment-pill-badge text-uppercase tracking-wider" id="modalCategory">Category</span>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-4">
+            <!-- Gallery -->
+            <div class="col-md-6">
+              <div class="modal-main-img-wrap rounded-4 p-3 text-center mb-3">
+                <img id="modalMainImg" src="" alt="Product preview" class="img-fluid modal-main-img" />
+              </div>
+              <div class="d-flex gap-2 overflow-auto pb-1" id="modalThumbnails">
+                <!-- Thumbnails -->
+              </div>
+            </div>
+            <!-- Details -->
+            <div class="col-md-6 d-flex flex-column">
+              <div class="small fw-semibold text-body-secondary text-uppercase tracking-wider" id="modalBrand">Brand</div>
+              <h3 class="fw-bold mt-1 mb-2" id="modalTitle">Product Title</h3>
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <div class="text-warning small" id="modalStars"></div>
+                <span class="small fw-semibold" id="modalRating">4.8</span>
+                <span class="small text-body-secondary" id="modalReviewCount">(0 reviews)</span>
+                <span class="badge rounded-pill ms-auto" id="modalStockBadge">In Stock</span>
+              </div>
+              <div class="d-flex align-items-baseline gap-2 mb-3">
+                <span class="fs-2 fw-bold text-accent" id="modalPrice">&#8377;0</span>
+                <span class="text-decoration-line-through text-body-secondary" id="modalOriginalPrice"></span>
+                <span class="badge bg-success-subtle text-success fw-semibold" id="modalDiscountBadge"></span>
+              </div>
+              <p class="small text-body-secondary mb-4" id="modalDescription"></p>
+
+              <div class="row g-2 small mb-4">
+                <div class="col-6">
+                  <div class="p-2.5 rounded-3 bg-surface-subtle">
+                    <i class="bi bi-truck text-accent me-1"></i> <span id="modalShippingInfo">Fast Delivery</span>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="p-2.5 rounded-3 bg-surface-subtle">
+                    <i class="bi bi-shield-check text-accent me-1"></i> <span id="modalWarrantyInfo">1 Year Warranty</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center gap-2 mt-auto">
+                <div class="qty-control d-inline-flex align-items-center rounded-pill border border-subtle px-2 py-1">
+                  <button type="button" class="btn btn-sm border-0 p-1" id="modalQtyMinus"><i class="bi bi-dash"></i></button>
+                  <span class="px-3 fw-bold" id="modalQtyValue">1</span>
+                  <button type="button" class="btn btn-sm border-0 p-1" id="modalQtyPlus"><i class="bi bi-plus"></i></button>
+                </div>
+                <button type="button" class="btn payment-mint-btn flex-grow-1 rounded-pill py-2.5 fw-semibold" id="modalAddToCartBtn">
+                  <i class="bi bi-bag-plus me-2"></i> Add to Bag
+                </button>
+                <button type="button" class="btn btn-outline-subtle rounded-circle p-2.5" id="modalWishlistBtn" title="Toggle Wishlist">
+                  <i class="bi bi-heart"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Reviews Preview -->
+          <div class="mt-4 pt-4 border-top border-subtle" id="modalReviewsSection">
+            <h6 class="fw-bold mb-3">Verified Customer Reviews</h6>
+            <div class="row g-3" id="modalReviewsList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal (Payment Folder Two-Column UI) -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 shadow-lg payment-checkout-modal">
+        <div class="modal-body p-3 p-md-4">
+          <div id="checkoutFormView">
+            <form id="checkoutForm" class="payment-cart-container" novalidate>
+              <!-- LEFT SIDE: Shopping Cart + Delivery Address -->
+              <div class="payment-cart-left">
+                <div class="d-flex align-items-center justify-content-between">
+                  <button type="button" class="payment-continue-btn" data-bs-dismiss="modal">
+                    <span>&lsaquo;</span> Shopping Continue
+                  </button>
+                  <button type="button" class="btn-close d-md-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="payment-line"></div>
+
+                <div class="payment-cart-heading d-flex justify-content-between align-items-end">
+                  <div>
+                    <h2 id="checkoutModalLabel">Shopping cart</h2>
+                    <p>You have <span id="chkItemCount">0</span> item in your cart</p>
+                  </div>
+                  <span class="xsmall text-body-secondary">Inclusive of all GST taxes</span>
+                </div>
+
+                <!-- Dynamic Cart Items in Payment Card Layout -->
+                <div class="payment-items-scroll mb-3" id="checkoutSummaryItems"></div>
+
+                <!-- India Delivery Details -->
+                <div class="payment-delivery-box p-3 rounded-4">
+                  <h6 class="fw-bold small text-uppercase tracking-wider mb-3">
+                    <i class="bi bi-geo-alt-fill me-1 text-accent"></i> Delivery Details (India)
+                  </h6>
+                  <div class="row g-2">
+                    <div class="col-sm-6">
+                      <label class="form-label xsmall fw-semibold mb-1">Full Name</label>
+                      <input type="text" class="form-control form-control-sm" id="chkName" placeholder="Aarav Sharma" required />
+                    </div>
+                    <div class="col-sm-6">
+                      <label class="form-label xsmall fw-semibold mb-1">Mobile Number (+91)</label>
+                      <input type="tel" class="form-control form-control-sm" id="chkPhone" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="9876543210" required />
+                      <div class="invalid-feedback">Enter a valid 10-digit Indian mobile number.</div>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label xsmall fw-semibold mb-1">House / Flat No., Street &amp; Landmark</label>
+                      <input type="text" class="form-control form-control-sm" id="chkAddress" placeholder="42 MG Road, Indiranagar" required />
+                    </div>
+                    <div class="col-sm-5">
+                      <label class="form-label xsmall fw-semibold mb-1">City</label>
+                      <input type="text" class="form-control form-control-sm" id="chkCity" placeholder="Bengaluru" required />
+                    </div>
+                    <div class="col-sm-4">
+                      <label class="form-label xsmall fw-semibold mb-1">State</label>
+                      <select class="form-select form-select-sm" id="chkState" required>
+                        <option value="">Select State</option>
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Bihar">Bihar</option>
+                        <option value="Delhi NCR">Delhi NCR</option>
+                        <option value="Gujarat">Gujarat</option>
+                        <option value="Haryana">Haryana</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Punjab">Punjab</option>
+                        <option value="Rajasthan">Rajasthan</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="West Bengal">West Bengal</option>
+                      </select>
+                    </div>
+                    <div class="col-sm-3">
+                      <label class="form-label xsmall fw-semibold mb-1">PIN Code</label>
+                      <input type="text" class="form-control form-control-sm" id="chkZip" pattern="[1-9][0-9]{5}" maxlength="6" placeholder="560038" required />
+                      <div class="invalid-feedback">6-digit PIN</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT SIDE: Card Details & Payment Summary -->
+              <div class="payment-card-details">
+                <div class="payment-card-header">
+                  <h2>Card Details</h2>
+                  <div class="d-flex align-items-center gap-2">
+                    <img src="https://i.pravatar.cc/100?img=12" alt="profile" />
+                    <button type="button" class="btn-close btn-close-white d-none d-md-inline-block" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                </div>
+
+                <label class="payment-label">Card / Payment type</label>
+
+                <!-- CARD TYPES -->
+                <div class="payment-card-types">
+                  <button type="button" class="payment-card-type mastercard active" data-pay-method="MasterCard">
+                    <span>&#9679;</span>MasterCard
+                  </button>
+                  <button type="button" class="payment-card-type visa" data-pay-method="VISA">
+                    VISA
+                  </button>
+                  <button type="button" class="payment-card-type rupay" data-pay-method="RuPay">
+                    RuPay
+                  </button>
+                  <button type="button" class="payment-card-type see-all" data-pay-method="UPI">
+                    UPI
+                  </button>
+                </div>
+
+                <!-- Hidden synced radio inputs to preserve existing payMethod logic -->
+                <div class="d-none">
+                  <input type="radio" name="payMethod" id="payMasterCard" value="MasterCard" checked />
+                  <input type="radio" name="payMethod" id="payVisa" value="VISA" />
+                  <input type="radio" name="payMethod" id="payRuPay" value="RuPay" />
+                  <input type="radio" name="payMethod" id="payUpi" value="UPI (GPay / PhonePe)" />
+                  <input type="radio" name="payMethod" id="payCod" value="Cash on Delivery" />
+                </div>
+
+                <!-- CARD INPUTS -->
+                <div id="paymentCardInputsWrap">
+                  <div class="payment-input-group">
+                    <label for="cardHolderName">Name on card</label>
+                    <input type="text" id="cardHolderName" placeholder="Name" required />
+                  </div>
+
+                  <div class="payment-input-group">
+                    <label for="cardNumber">Card Number</label>
+                    <input type="text" id="cardNumber" maxlength="19" placeholder="1111 2222 3333 4444" required />
+                  </div>
+
+                  <div class="payment-two-inputs">
+                    <div class="payment-input-group">
+                      <label for="cardExpiry">Expiration date</label>
+                      <input type="text" id="cardExpiry" maxlength="5" placeholder="mm/yy" required />
+                    </div>
+                    <div class="payment-input-group">
+                      <label for="cardCvv">CVV</label>
+                      <input type="password" id="cardCvv" maxlength="3" placeholder="123" required />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- UPI INPUT (Shown when UPI selected) -->
+                <div id="paymentUpiInputWrap" class="d-none">
+                  <div class="payment-input-group">
+                    <label for="upiIdInput">UPI ID (GPay / PhonePe / Paytm)</label>
+                    <input type="text" id="upiIdInput" placeholder="yourname@okicici" />
+                  </div>
+                </div>
+
+                <!-- Quick COD toggle -->
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="codToggleCheck" />
+                  <label class="form-check-label xsmall text-white-50" for="codToggleCheck">Pay via Cash on Delivery instead</label>
+                </div>
+
+                <!-- PRICE SUMMARY -->
+                <div class="payment-price-details">
+                  <div>
+                    <span>Subtotal</span>
+                    <span id="chkSubtotal">&#8377;0</span>
+                  </div>
+                  <div class="d-none payment-discount-line" id="chkDiscountRow">
+                    <span>Discount</span>
+                    <span id="chkDiscount">-&#8377;0</span>
+                  </div>
+                  <div>
+                    <span>Pan-India Delivery</span>
+                    <span id="chkShipping">Free</span>
+                  </div>
+                  <div class="payment-total-line">
+                    <span>Total (Tax incl.)</span>
+                    <span id="chkTotal">&#8377;0</span>
+                  </div>
+                </div>
+
+                <!-- CHECKOUT BUTTON -->
+                <button type="submit" class="payment-checkout-btn">
+                  <span id="chkPayBtnTotal">&#8377;0</span>
+                  <span>
+                    Checkout <b>&rarr;</b>
+                  </span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Order Success View -->
+          <div id="checkoutSuccessView" class="text-center py-4 d-none">
+            <div class="success-check-circle mx-auto mb-3">
+              <i class="bi bi-check-lg fs-1 text-white"></i>
+            </div>
+            <h3 class="fw-bold">Order Confirmed!</h3>
+            <p class="text-body-secondary mb-3" id="orderConfirmationMeta">Order #VL-2026-0001 has been placed.</p>
+            <div class="p-3 rounded-4 bg-surface-subtle mx-auto mb-4 text-start" style="max-width: 420px;" id="orderReceiptDetails"></div>
+            <button type="button" class="btn payment-mint-btn rounded-pill px-4 fw-semibold" data-bs-dismiss="modal">
+              Continue Shopping
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+  <!-- Scroll to Top Button -->
+  <button type="button" class="btn btn-dark-pill scroll-top-btn d-none" id="scrollTopBtn" aria-label="Scroll to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Swiper 11 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Modular App Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
